@@ -1,7 +1,11 @@
-name: Build Fabric Mod
+
+name: Build Elemental Quest Mod
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   build:
@@ -11,30 +15,26 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Java 25
+      - name: Setup Java 25
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '25'
 
-      - name: Set up Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '9.5.1'
 
-      - name: Extract project ZIP
+      - name: Extract SRC ZIP
         run: |
-          mkdir project
-          unzip -q CrystalQuest_Fabric_26.2_Termux_Starter.zip -d project
+          unzip -o SRC.zip -d .
+          ls -la
+          test -d src
 
-      - name: Build JAR
-        run: |
-          cd project/CrystalQuest_Fabric_26.2_Termux_Starter
-          gradle build
+      - name: Build Mod
+        run: gradle build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: Minecraft-Mod-JAR
-          path: project/**/build/libs/*.jar
-
+          name: Elemental-Quest-Mod
+          path: build/libs/*.jar
