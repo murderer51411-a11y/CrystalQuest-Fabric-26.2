@@ -26,7 +26,7 @@ jobs:
 
       - name: Extract SRC ZIP
         run: |
-          unzip -o SRC.zip -d .
+          unzip -o src.zip -d .
           ls -la
           test -d src
 
